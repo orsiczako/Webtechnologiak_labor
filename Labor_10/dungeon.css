@@ -1,0 +1,153 @@
+/* A teljes játékfelületet összefogó konténer. */
+div.container {
+    background-color: indigo;
+    /* A konténer háttérszíne indigókék lesz. */
+
+    display: flex;
+    /* Flex konténerré alakítja az elemet.
+       Közvetlen gyermekei (controls, table, info) flexelemek lesznek. */
+
+    flex-direction: column;
+    /* A főtengely függőleges irányú, ezért a gyermekelemek egymás alá kerülnek. */
+
+    font-family: sans-serif;
+    /* Az alapértelmezett betűtípust sans-serifre állítja. */
+
+    gap: 1rem;
+    /* Egyenletes távolságot hagy a közvetlen gyermekelemek között. */
+
+    padding: 1rem;
+    /* Belső térközt ad a konténer tartalma és a széle közé. */
+
+    width: fit-content;
+    /* A konténer szélességét a tartalmához igazítja. */
+}
+
+/* A vezérlőgombokat tartalmazó konténer. */
+div.controls {
+    display: flex;
+    /* A gombok közvetlen gyermekei flexelemek lesznek. */
+
+    flex-direction: row;
+    /* A főtengely vízszintes, ezért a gombok egymás mellé kerülnek. */
+
+    gap: 1rem;
+    /* Egyenletes távolságot hagy a gombok között. */
+}
+
+div.controls button {
+    flex: 1;
+    /* A gombok egyenlő arányban osztoznak a rendelkezésre álló helyen. */
+
+    font-size: large;
+
+    padding: 1rem;
+}
+
+/* A játék állapotát megjelenítő konténer. */
+div.info {
+    background-color: indigo;
+
+    color: white;
+
+    display: flex;
+    /* Flex konténerré alakítja az elemet.
+       A közvetlen gyermekei a label elemek. */
+
+    flex-direction: row;
+    /* A label elemek egymás mellé kerülnek. */
+
+    font-size: x-large;
+
+    justify-content: space-around;
+}
+
+/* Az info konténeren belüli label elemekre vonatkozik. */
+div.info label {
+    text-align: center;
+    /* A label elemeken belüli szöveget középre igazítja. */
+}
+
+/* Az info konténeren belüli output elemekre vonatkozik. */
+div.info output {
+    color: gold;
+
+    font-weight: bold;
+}
+
+/* A játéktér táblázatára vonatkozó beállítások. */
+table.dungeon {
+    border-collapse: collapse;
+    /* A szomszédos cellák kereteit összevonja. */
+}
+
+/* A játéktér táblázatának összes cellájára vonatkozik. */
+table.dungeon td {
+    background-color: lightgray;
+
+    font-size: 200%;
+    /* A cellák tartalmának betűméretét az alapméret kétszeresére növeli. */
+
+    height: 4rem;
+    /* A cellák magasságát 4 rem értékre állítja. */
+
+    text-align: center;
+
+    vertical-align: middle;
+    /* Függőlegesen középre igazítja a cellák tartalmát. */
+
+    width: 4rem;
+}
+
+/* A wall osztályú cellákra vonatkozik. */
+table.dungeon td.wall {
+    background-color: dimgray;
+}
+
+table.dungeon td.water {
+    background-color: royalblue;
+}
+
+/* A bat osztályú cellák elé egy denevér karaktert illeszt. */
+table.dungeon td.bat::before {
+    content: "\1F987";
+}
+
+table.dungeon td.scorpion::before {
+    content: "\1F982";
+}
+
+table.dungeon td.gem::before {
+    content: "\1F48E";
+}
+
+table.dungeon td.hero::before {
+    content: "\1F9CD";
+}
+
+table.dungeon td:hover {
+    background-color: cornsilk;
+    /* A kijelölt cella háttere világos színűre változik. */
+}
+
+/* Akkor érvényesül, ha az eszköz tájolása álló (portrait). 
+
+Az `orientation: portrait` nem azt vizsgálja, hogy milyen eszközön fut az oldal,
+ hanem azt, hogy a böngésző megjelenítési területe magasabb-e a szélességénél.*/
+@media (orientation: portrait) {
+
+    div.container {
+        flex-direction: row;
+        /* A fő konténer gyermekei most egymás mellé kerülnek. */
+    }
+
+    div.controls {
+        flex-direction: column;
+        /* A vezérlőgombok egymás alá kerülnek. */
+    }
+
+    div.info {
+        flex-direction: column;
+        /* A játék információi egymás alá kerülnek. */
+    }
+}

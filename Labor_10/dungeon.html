@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dungeon Game</title>
+
+    <link rel="stylesheet" href="dungeon.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- A teljes játékfelületet összefogó konténer. A CSS-ben display: flex tulajdonságot kap. -->
+
+        <div class="controls">
+            <!-- A játék vezérlőgombjait tartalmazó elem. -->
+            <button>Load Game</button>
+            <button>Save Game</button>
+            <button disabled>Restart</button>
+            <!-- A disabled attribútum miatt ez a gomb nem használható. -->
+            <button>Quit</button>
+        </div>
+
+        <table class="dungeon">
+            <!-- A játéktér egy táblázat, amelynek cellái a pálya mezőit jelölik. -->
+            <tbody>
+                <!-- A táblázat törzsében találhatók a pálya sorai. -->
+                <tr>
+                    <!-- Egy tr elem a játéktér egy sorát jelenti. -->
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    
+                    <!-- A td elemek a sor egyes cellái. A wall osztály falat jelöl. -->
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="scorpion"></td>
+                    <!-- A scorpion osztály egy skorpiót jelöl. -->
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td></td>
+                    <td class="wall"></td>
+                    <td class="scorpion"></td>
+                    <td class="gem"></td>
+                    <!-- A gem osztály egy drágakövet jelöl. -->
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                    <td class="water gem"></td>
+                    <!-- Egy cellához több osztály is tartozhat: itt víz és drágakő is van. -->
+                    <td class="water"></td>
+                    <td class="wall"></td>
+                    <td class="water"></td>
+                    <td class="water"></td>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td class="scorpion"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="hero"></td>
+                    <!-- A hero osztály a játékost jelöli. -->
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td class="bat"></td>
+                    <td class="bat"></td>
+                    <!-- A bat osztály denevért jelöl. -->
+                    <td></td>
+                    <td class="wall"></td>
+                    <td></td>
+                    <td class="wall"></td>
+                    <td class="bat"></td>
+                    <td></td>
+                    <td class="gem"></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td class="water"></td>
+                    <td class="water"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="water"></td>
+                    <td class="water"></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td class="water gem"></td>
+                    <td class="water"></td>
+                    <td class="scorpion"></td>
+                    <td class="wall"></td>
+                    <td class="gem"></td>
+                    <td class="wall"></td>
+                    <td class="scorpion"></td>
+                    <td class="water bat"></td>
+                    <td class="water bat"></td>
+                    <td class="wall"></td>
+                </tr>
+                <tr>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                    <td class="wall"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info">
+            <!-- A játék állapotával kapcsolatos információkat tartalmazza. -->
+            <label>Score: <output id="score">10</output></label>
+            <!-- Az output elem a pontszám értékét jeleníti meg. -->
+            <label>Health: <output id="health">5</output></label>
+            <!-- A játékos aktuális életerejét mutatja. -->
+            <label>Level: <output id="level">3</output></label>
+            <!-- Az aktuális pályaszintet mutatja. -->
+        </div>
+    </div>
+
+    <script>
+        // JavaScript-kód, amely jelenleg egy kikapcsolt feltételben található.
+        if (false) {
+            // Mivel a feltétel értéke false, a blokkban lévő utasítások nem futnak le.
+
+            const tbody = document.querySelector("table.dungeon > tbody");
+            // Megkeresi a dungeon táblázat közvetlen tbody gyermekét.
+
+            tbody.style.visibility = "hidden";
+            // Elrejtené a táblázat törzsét, ha a feltétel teljesülne.
+
+            tbody.parentElement.style.backgroundColor = "white";
+            // A tbody szülőelemének, vagyis a táblázatnak fehér háttérszínt adna.
+        }
+    </script>
+</body>
+</html>
